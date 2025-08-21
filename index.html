@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App del Clima</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>App del Clima</h1>
+  <input type="text" id="ciudad" placeholder="Escribe una ciudad">
+  <button onclick="obtenerClima()">Consultar clima</button>
+  <div id="resultado"></div>
+
+  <script>
+    const apiKey = '0b069f142172e9262a9f8d14ea7cd546';
+
+    function obtenerClima() {
+      const ciudad = document.getElementById('ciudad').value;
+
+      if (!ciudad.trim()) {
+        alert("Por favor, escribe una ciudad.");
+        return;
+      }
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apiKey}&units=metric&lang=es`;
+
+      fetch(url)
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(`Error: ${response.statusText}`);
+          }
+          return response.json();
+        })
+        .then(data => {
+          const temperatura = data.main.temp;
+          const descripcion = data.weather[0].description;
+          document.getElementById('resultado').innerHTML = `Temperatura: ${temperatura}°C<br>Descripción: ${descripcion}`;
+        })
+        .catch(error => {
+          document.getElementById('resultado').innerHTML = `Error al obtener el clima: ${error.message}`;
+        });
+    }
+  </script>
+</body>
+</html>
